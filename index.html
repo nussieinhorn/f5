@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F5 Hiring Solutions — We source. We manage. You scale.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a100d;--panel:#0d1411;
+  --paper:#f7f8f5;--paper-2:#ffffff;--paper-3:#f1f3ec;
+  --line:#e6e9e2;--line-2:#dde1d6;--line-dark:rgba(255,255,255,.10);
+  --muted:#5d655d;--muted-d:#9aa79c;
+  --green:#16a34a;--green-2:#22c55e;--green-soft:#e7f6ec;--green-soft2:#eef8f1;
+  --amber:#f0a23b;--amber-soft:#fcefda;--sky:#3b82c4;--sky-soft:#e6f0f9;--coral:#e2724c;--coral-soft:#fbeae2;--red:#d8503c;--red-soft:#fbe9e5;
+  --radius:18px;--radius-sm:12px;
+  --shadow:0 1px 2px rgba(10,16,13,.04),0 12px 40px -12px rgba(10,16,13,.12);
+  --shadow-lg:0 30px 80px -24px rgba(10,16,13,.28);
+  --maxw:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;border-radius:99px;padding:13px 24px;cursor:pointer;border:1px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 8px 22px -8px rgba(22,163,74,.65)}
+.btn-green:hover{background:var(--green-2);box-shadow:0 14px 30px -8px rgba(22,163,74,.7)}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:#cdd2c8}
+.btn-lg{padding:16px 30px;font-size:16px}
+.btn-sm{padding:9px 18px;font-size:14.5px}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(3px)}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s}
+header.nav.scrolled{background:rgba(247,248,245,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-inner{display:flex;align-items:center;height:74px}
+.logo img{height:30px;width:auto}
+.nav-links{display:flex;gap:34px;margin:0 auto}
+.nav-links a{font-size:15px;font-weight:500;color:#3a4138;transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.nav-cta .login{font-size:14.5px;font-weight:500;color:#3a4138}
+@media(max-width:880px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+
+/* decorative blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(10px);z-index:0;pointer-events:none}
+.blob.g{background:radial-gradient(circle at 30% 30%,rgba(34,197,94,.16),transparent 62%)}
+
+/* statement heading shared by problem + benefits */
+.stmt{font-family:'Space Grotesk';font-weight:600;font-size:clamp(26px,3.1vw,38px);letter-spacing:-.02em;line-height:1.18;max-width:820px}
+.stmt b{color:var(--green);font-weight:600}
+
+/* hero */
+.hero{padding:170px 0 120px;position:relative}
+.hero .blob{top:-120px;right:-140px;width:560px;height:560px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--green);background:var(--green-soft);padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.hero h1{font-size:clamp(34px,4.1vw,52px);font-weight:600}
+.hero h1 .hl{color:var(--green)}
+.hero p.sub{font-size:18.5px;color:var(--muted);margin:22px 0 0;max-width:520px;line-height:1.55}
+.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.hero-logos{display:flex;align-items:center;gap:30px;margin-top:46px}
+.hero-logos img{height:52px;width:auto;object-fit:contain}
+
+/* profile carousel */
+.pcarousel{height:470px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent);mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent)}
+.ptrack{display:flex;flex-direction:column;gap:14px;animation:scrollUp 26s linear infinite}
+.pcarousel:hover .ptrack{animation-play-state:paused}
+@keyframes scrollUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.pcard:nth-child(odd){margin-left:22px}.pcard:nth-child(even){margin-right:22px}
+.pcard .ava{width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0}
+.pcard .pmeta{flex:1;min-width:0}
+.pcard .pname{font-weight:600;font-size:15px}
+.pcard .prole{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#2a512f;background:var(--green-soft);padding:4px 10px;border-radius:99px;margin-top:5px}
+.pcard .price{text-align:right;flex-shrink:0}
+.pcard .price .us{font-size:12px;color:var(--muted-d);text-decoration:line-through}
+.pcard .price .f5{font-size:18px;font-weight:700;font-family:'Space Grotesk';color:var(--green)}
+.pcard .price .f5 small{font-size:11px;font-weight:500;color:var(--muted)}
+
+/* sections */
+.sec{padding:92px 0;position:relative}
+.sec.tight{padding:64px 0}
+.sec h2{font-size:clamp(28px,3.4vw,44px);font-weight:600}
+.lead{font-size:18px;color:var(--muted);margin-top:16px;line-height:1.6;max-width:660px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.sub-line{font-size:18px;color:var(--muted);margin:18px auto 0;max-width:500px;text-align:center;line-height:1.55}
+
+/* stats */
+.stats{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:54px 0}
+.stat{text-align:center}
+.stat .num{font-family:'Space Grotesk';font-weight:700;font-size:clamp(38px,3.8vw,50px);line-height:1;letter-spacing:-.03em}
+.stat .num .u{color:var(--green)}
+.stat .lbl{font-size:16px;font-weight:500;color:var(--muted);margin-top:13px}
+@media(max-width:760px){.stats-grid{grid-template-columns:1fr 1fr;gap:30px}}
+
+/* problem cards */
+.prob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.prob{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 26px;box-shadow:0 14px 36px -20px rgba(216,80,60,.45)}
+.prob .ic{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.prob h3{font-size:21px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+.prob p{font-size:14.5px;color:var(--muted);line-height:1.55}
+@media(max-width:900px){.prob-grid{grid-template-columns:1fr 1fr}}
+
+/* benefits + team photo */
+.team2{display:grid;grid-template-columns:1fr 1.04fr;gap:28px;align-items:stretch;margin-top:34px}
+.ben-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ben{background:var(--green-soft2);border:1px solid #d9eede;border-radius:var(--radius);padding:26px 24px;transition:transform .3s,box-shadow .3s}
+.ben:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(22,163,74,.3)}
+.ben .ic{width:48px;height:48px;border-radius:13px;background:#fff;display:grid;place-items:center;font-size:23px;margin-bottom:16px;box-shadow:0 4px 12px -4px rgba(22,163,74,.25)}
+.ben h3{font-size:20px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+.ben h3 span{color:var(--green)}
+.ben p{font-size:14px;color:#42584a;line-height:1.55}
+.team-photo{position:relative;border-radius:24px;overflow:hidden;min-height:430px;box-shadow:var(--shadow-lg)}
+.team-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;left:22px;bottom:22px;right:22px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+.sticker .ck{width:42px;height:42px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.sticker .st-t{font-family:'Space Grotesk';font-weight:600;font-size:17px}
+.sticker .st-s{font-size:13px;color:var(--muted)}
+.star{position:absolute;top:18px;right:18px;background:var(--green);color:#fff;font-family:'Space Grotesk';font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:99px;transform:rotate(4deg);box-shadow:var(--shadow)}
+@media(max-width:900px){.team2{grid-template-columns:1fr}.team-photo{min-height:320px}}
+@media(max-width:560px){.ben-col{grid-template-columns:1fr}}
+
+/* video managers */
+.vid-head{margin-top:64px;margin-bottom:6px}
+.vid-head .kk{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.vid-head h3{font-size:clamp(22px,2.4vw,30px);font-weight:600}
+.vid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.vid{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;background:#000}
+.vid .thumb{position:relative;aspect-ratio:3/4;overflow:hidden}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover img{transform:scale(1.05)}
+.vid .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,16,13,.82))}
+.vid .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:20px;padding-left:4px;transition:transform .3s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.vid .vmeta{position:absolute;left:18px;right:18px;bottom:16px;color:#fff}
+.vid .vmeta .nm{font-family:'Space Grotesk';font-weight:600;font-size:16px}
+.vid .vmeta .ti{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:2px}
+@media(max-width:860px){.vid-grid{grid-template-columns:1fr 1fr}}
+
+/* roles big */
+.role-list{margin-top:26px;border-top:1px solid var(--line)}
+.role-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 14px;border-bottom:1px solid var(--line);border-radius:16px;transition:background .3s,padding .3s;cursor:default}
+.role-row:hover{background:var(--paper-2);padding-left:30px;padding-right:30px;box-shadow:0 16px 40px -24px rgba(10,16,13,.3)}
+.role-row .rn{font-family:'Space Grotesk';font-weight:600;font-size:clamp(22px,2.3vw,30px);letter-spacing:-.02em;transition:color .3s}
+.role-row:hover .rn{color:var(--green)}
+.role-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:transform .3s}
+.role-row:hover .role-right{transform:translateX(-8px)}
+.role-right .rsub{font-size:16px;color:var(--muted);text-align:right;max-width:330px}
+.rcount{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a512f;background:var(--green-soft);padding:5px 12px;border-radius:99px}
+.role-cta{text-align:center;margin-top:56px}
+.role-cta .ttl{font-family:'Space Grotesk';font-weight:600;font-size:clamp(24px,2.6vw,32px);margin-bottom:22px}
+@media(max-width:620px){.role-right .rsub{display:none}}
+
+/* how it works */
+.how{padding:128px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%,rgba(34,197,94,.07),transparent 60%),var(--paper-3)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:80px}
+.step{position:relative;padding:54px 30px 42px;background:#fff;border-radius:var(--radius);box-shadow:0 14px 40px -22px rgba(10,16,13,.18)}
+.step .bgn{position:absolute;top:-34px;left:22px;font-family:'Space Grotesk';font-weight:700;font-size:96px;color:var(--green);opacity:.16;line-height:1;z-index:3}
+.step h3{font-size:21px;font-weight:600;margin:0 0 10px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.step .arrow{position:absolute;top:50%;right:-22px;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 18px -6px rgba(22,163,74,.7)}
+.step:last-child .arrow{display:none}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:36px}.step .arrow{display:none}}
+
+/* comparison */
+.cmp-intro{text-align:center;max-width:560px;margin:0 auto 40px}
+.ctable{max-width:1120px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.crow{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;align-items:center;text-align:center}
+.crow>div{padding:13px 8px;border-top:1px solid var(--line);font-size:14px;white-space:nowrap}
+.crow>div+div{border-left:1px solid var(--line)}
+.crow .feat{text-align:left;font-weight:500;color:#2a312a;white-space:normal}
+.crow .other{color:var(--muted)}
+.chead>div{border-top:none;padding:20px 8px}
+.chead .col-h{font-family:'Space Grotesk';font-weight:600;font-size:16px}
+.chead .f5col{background:var(--green);color:#fff;border-radius:12px 12px 0 0}
+.crow .f5col{background:var(--green-soft2);color:#1c5234;font-weight:600;border-left:1px solid #d9eede;border-right:1px solid #d9eede}
+.crow:last-child .f5col{border-radius:0 0 12px 12px;border-bottom:1px solid #d9eede}
+.logoword{font-weight:700;font-family:'Space Grotesk'}.logoword.up{color:#14a800}.logoword.fv{color:#1dbf73}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+@media(max-width:760px){.crow{font-size:12px}.crow>div{padding:11px 5px}.chead .col-h{font-size:13px}}
+
+/* pricing */
+.priced{background-color:var(--paper-2);background-image:radial-gradient(rgba(34,197,94,.22) 1.4px,transparent 1.4px),radial-gradient(rgba(10,16,13,.045) 1px,transparent 1px);background-size:52px 52px,24px 24px;background-position:0 0,0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:120px 0;animation:dotsMove 22s linear infinite}
+@keyframes dotsMove{to{background-position:52px 104px,24px 48px}}
+.price-card{max-width:980px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center;background:#fff;border:1px solid var(--line-2);border-radius:24px;padding:50px;box-shadow:var(--shadow-lg)}
+.price-card .amt .big{font-family:'Space Grotesk';font-weight:700;font-size:84px;line-height:1;letter-spacing:-.04em}
+.price-card .amt .per{font-size:16px;color:var(--muted);margin-top:8px}
+.inc-lbl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.price-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pf{display:flex;align-items:center;gap:11px;font-size:15px;color:#2a312a}
+.pf .ck{color:var(--green);font-size:17px}
+@media(max-width:840px){.priced{padding:80px 0}.price-card{grid-template-columns:1fr;gap:28px;padding:34px}.price-card .amt .big{font-size:64px}.price-feats{grid-template-columns:1fr}}
+
+/* calculator — two column */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.calc-wrap .ctext h2{font-size:clamp(28px,3.4vw,42px);font-weight:600}
+.calc-wrap .ctext p{font-size:19px;color:var(--muted);margin-top:20px;line-height:1.65;max-width:470px}
+.calc-links{display:flex;gap:24px;margin-top:26px;flex-wrap:wrap}
+.calc-links a{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;font-weight:600;color:var(--green);border-bottom:1px solid rgba(22,163,74,.35);padding-bottom:2px;transition:border-color .2s,gap .2s}
+.calc-links a:hover{border-color:var(--green);gap:10px}
+.calc{background:var(--ink);color:#eef2ee;border-radius:24px;padding:38px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.calc .blob{top:-100px;right:-80px;width:300px;height:300px}
+.calc .cside{position:relative;z-index:1}
+.calc label{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-d);display:block;margin-bottom:9px}
+.calc select{width:100%;background:#121b16;border:1px solid var(--line-dark);color:#fff;border-radius:12px;padding:14px;font-size:15px;font-family:inherit;margin-bottom:22px;cursor:pointer}
+.calc .sliderrow{display:flex;justify-content:space-between;margin-bottom:10px}
+.calc .sliderrow b{font-family:'Space Grotesk';color:var(--green-2)}
+.calc input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:99px;background:#26312a;outline:none;margin-bottom:26px}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--green-2);cursor:pointer;box-shadow:0 0 0 5px rgba(34,197,94,.2)}
+.calc .rline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:14.5px;color:var(--muted-d)}
+.calc .rline b{font-family:'Space Grotesk';font-size:18px;color:#fff;font-weight:600}
+.calc .save{background:var(--green);border-radius:16px;padding:22px 24px;margin-top:8px}
+.calc .save .lbl{font-size:13px;font-weight:600;color:#dffbe8}
+.calc .save b{font-family:'Space Grotesk';font-size:clamp(32px,3.6vw,42px);color:#fff;font-weight:700;display:block;line-height:1.1;margin-top:4px}
+@media(max-width:840px){.calc-wrap{grid-template-columns:1fr;gap:32px}.calc-wrap .ctext p{max-width:none}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.fitem{border-bottom:1px solid var(--line)}
+.fq{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-weight:600;font-size:18px;font-family:'Space Grotesk'}
+.fq .ico{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s;font-size:18px}
+.fitem.open .ico{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green)}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);font-size:16px;line-height:1.65}
+.fa .inner{padding:0 4px 26px;max-width:700px}
+
+/* pre-footer */
+.cta-band{background:var(--panel);color:#fff;border-radius:28px;padding:64px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-band .blob{left:50%;top:-120px;transform:translateX(-50%);width:460px;height:460px}
+.cta-band .ic{position:relative;z-index:1;width:64px;height:64px;border-radius:18px;background:rgba(34,197,94,.16);color:var(--green-2);display:grid;place-items:center;font-size:30px;margin:0 auto 22px}
+.cta-band h2{position:relative;z-index:1;font-size:clamp(28px,3.4vw,42px);font-weight:600;color:#fff}
+.cta-band p{position:relative;z-index:1;color:var(--muted-d);font-size:17px;margin:14px auto 0;max-width:520px}
+.cta-band .stack{position:relative;z-index:1;margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cta-band .stack a.link{font-size:14.5px;font-weight:500;color:var(--green-2);border-bottom:1px solid transparent;transition:border-color .2s}
+.cta-band .stack a.link:hover{border-color:var(--green-2)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-btn{animation:floaty 2.8s ease-in-out infinite}
+.float-btn:hover{animation-play-state:paused}
+
+/* footer */
+footer{background:var(--ink);color:#cfd6cf;padding:72px 0 34px;position:relative;overflow:hidden}
+footer .blob{bottom:-160px;left:-80px;width:420px;height:420px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:30px;padding-bottom:48px;border-bottom:1px solid var(--line-dark);position:relative;z-index:1}
+footer .flogo{height:28px;width:auto;margin-bottom:18px;filter:brightness(0) invert(1)}
+footer .ftag{font-size:14.5px;color:var(--muted-d);max-width:300px;line-height:1.6}
+.fcol h4{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.fcol a{display:block;font-size:14.5px;color:var(--muted-d);margin-bottom:12px;transition:color .2s}
+.fcol a:hover{color:var(--green-2)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:13.5px;color:var(--muted-d);flex-wrap:wrap;gap:14px;position:relative;z-index:1}
+.foot-bot .socials{display:flex;gap:14px}
+.foot-bot .socials a{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-dark);display:grid;place-items:center;font-size:17px;transition:background .2s,color .2s}
+.foot-bot .socials a:hover{background:var(--green);color:#fff;border-color:var(--green)}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.reveal,.ptrack{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#"><img src="assets/f5-logo.svg" alt="F5 Hiring Solutions"></a>
+    <nav class="nav-links">
+      <a href="#roles">Roles</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#team">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="login" href="#">Log in</a>
+      <a class="btn btn-green btn-sm" href="#cta">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="blob g" data-px="0.18"></span>
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow"><span class="dot"></span> We source. We manage. You scale.</span>
+      <h1>Hire a full-time tech team <span class="hl">without the overhead.</span></h1>
+      <p class="sub">Not freelancers. Real employees inside our own offices in the Philippines and India — sourced, vetted, and managed for you by people you actually talk to.</p>
+      <div class="hero-cta">
+        <a class="btn btn-green" href="#cta">Book a consultation <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#calculator">Calculate savings</a>
+      </div>
+      <div class="hero-logos">
+        <img src="assets/inc5000.webp" alt="Inc. 5000">
+        <img src="assets/tiara.webp" alt="TIARA Talent Solutions Awards — Winner">
+      </div>
+    </div>
+
+    <div class="pcarousel reveal in d2">
+      <div class="ptrack" id="ptrack">
+        <div class="pcard"><img class="ava" alt="" src="https://randomuser.me/api/portraits/men/32.jpg"><div class="pmeta"><div class="pname">Arjun M.</div><div class="prole">Senior Backend Engineer</div><span class="tag">🇮🇳 India · Full-time</span></div><div class="price"><div class="us">$2,880/wk US</div><div class="f5">$600<small>/wk</small></div></div></div>
+        <div class="pcard"><img class="ava" alt="" src="https://randomuser.me/api/portraits/women/44.jpg"><div class="pmeta"><div class="pname">Maria S.</div><div class="prole">AI / ML Engineer</div><span class="tag">🇵🇭 Philippines · Full-time</span></div><div class="price"><div class="us">$3,460/wk US</div><div class="f5">$600<small>/wk</small></div></div></div>
+        <div class="pcard"><img class="ava" alt="" src="https://randomuser.me/api/portraits/men/68.jpg"><div class="pmeta"><div class="pname">David R.</div><div class="prole">Product Designer</div><span class="tag">🇵🇭 Philippines · Full-time</span></div><div class="price"><div class="us">$2,300/wk US</div><div class="f5">$600<small>/wk</small></div></div></div>
+        <div class="pcard"><img class="ava" alt="" src="https://randomuser.me/api/portraits/women/26.jpg"><div class="pmeta"><div class="pname">Priya K.</div><div class="prole">Data Analyst</div><span class="tag">🇮🇳 India · Full-time</span></div><div class="price"><div class="us">$2,400/wk US</div><div class="f5">$600<small>/wk</small></div></div></div>
+        <div class="pcard"><img class="ava" alt="" src="https://randomuser.me/api/portraits/men/76.jpg"><div class="pmeta"><div class="pname">James L.</div><div class="prole">Frontend Engineer</div><span class="tag">🇵🇭 Philippines · Full-time</span></div><div class="price"><div class="us">$2,690/wk US</div><div class="f5">$600<small>/wk</small></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span class="count" data-to="85481">0</span><span class="u">+</span></div><div class="lbl">Candidates in our database</div></div>
+      <div class="stat reveal d1"><div class="num"><span class="count" data-to="250">0</span><span class="u">+</span></div><div class="lbl">US companies served</div></div>
+      <div class="stat reveal d2"><div class="num"><span class="count" data-to="95">0</span><span class="u">%</span></div><div class="lbl">12-month retention</div></div>
+      <div class="stat reveal d3"><div class="num">7<span class="u">–</span>14</div><div class="lbl">Days from brief to hire</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec tight" style="padding-top:108px">
+  <div class="wrap">
+    <p class="stmt reveal">Hiring offshore usually goes one of four ways:</p>
+    <div class="prob-grid">
+      <div class="prob reveal"><div class="ic" style="background:var(--coral-soft);color:var(--coral)">👻</div><h3>People who vanish</h3><p>The freelancer who ghosts mid-sprint. Ours are full-time employees on our payroll, not gig workers.</p></div>
+      <div class="prob reveal d1"><div class="ic" style="background:var(--amber-soft);color:#b8740f">💸</div><h3>Cheap, but bad</h3><p>Low rates that cost you twice in rework. Every candidate is technically vetted before you meet them.</p></div>
+      <div class="prob reveal d2"><div class="ic" style="background:var(--sky-soft);color:var(--sky)">💬</div><h3>Can't communicate</h3><p>Time zones and language gaps that stall everything. Fluent English, overlap hours, manager in the loop.</p></div>
+      <div class="prob reveal d3"><div class="ic" style="background:var(--green-soft);color:var(--green)">🔁</div><h3>Endless vetting</h3><p>Screening 50 résumés for one keeper. We've done it — you interview a shortlist, not a pile.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS + TEAM PHOTO -->
+<section class="sec tight" id="team">
+  <div class="wrap">
+    <p class="stmt reveal">You're not hiring a freelancer. You're getting a <b>full-time managed employee.</b></p>
+    <div class="team2">
+      <div class="ben-col">
+        <div class="ben reveal"><div class="ic">🏢</div><h3>Real <span>physical</span> offices</h3><p>Two full headquarters in Manila and Bengaluru — desks, badges, and a floor your hire shows up to.</p></div>
+        <div class="ben reveal d1"><div class="ic">🧑‍💼</div><h3>Dedicated <span>managers</span></h3><p>An on-site lead handles attendance, performance, and escalations so you manage outcomes, not headaches.</p></div>
+        <div class="ben reveal d2"><div class="ic">✅</div><h3>Technically <span>vetted</span></h3><p>Every candidate is screened for skills before you meet them. You interview finalists, never a pile.</p></div>
+        <div class="ben reveal d3"><div class="ic">💼</div><h3>Full-time, on <span>payroll</span></h3><p>Real employees with careers at F5 — that's why they don't ghost. One person, fully dedicated to you.</p></div>
+      </div>
+      <div class="team-photo reveal d2">
+        <img src="assets/team.webp" alt="F5 team at work in our office">
+        <span class="star">★ Real F5 team</span>
+        <div class="sticker">
+          <span class="ck">✓</span>
+          <div><div class="st-t">Real team. Real people.</div><div class="st-s">Full-time employees in our own offices — not a marketplace.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- video managers -->
+    <div class="vid-head reveal">
+      <div class="kk">The people you'll work with</div>
+      <h3>Meet your real managers</h3>
+    </div>
+    <div class="vid-grid">
+      <div class="vid reveal"><div class="thumb"><img alt="" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" onerror="this.src='https://i.pravatar.cc/500?img=12'"><div class="scrim"></div><div class="play">▶</div><div class="vmeta"><div class="nm">Rahul P.</div><div class="ti">Bengaluru HQ Manager</div></div></div></div>
+      <div class="vid reveal d1"><div class="thumb"><img alt="" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&q=80" onerror="this.src='https://i.pravatar.cc/500?img=45'"><div class="scrim"></div><div class="play">▶</div><div class="vmeta"><div class="nm">Grace D.</div><div class="ti">Manila Operations Lead</div></div></div></div>
+      <div class="vid reveal d2"><div class="thumb"><img alt="" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80" onerror="this.src='https://i.pravatar.cc/500?img=33'"><div class="scrim"></div><div class="play">▶</div><div class="vmeta"><div class="nm">Anita V.</div><div class="ti">AI Team Lead</div></div></div></div>
+      <div class="vid reveal d3"><div class="thumb"><img alt="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=80" onerror="this.src='https://i.pravatar.cc/500?img=60'"><div class="scrim"></div><div class="play">▶</div><div class="vmeta"><div class="nm">Mark T.</div><div class="ti">Backend Team Lead</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="sec" id="roles">
+  <div class="wrap">
+    <h2 class="reveal center" style="font-size:clamp(32px,4vw,52px)">One model, any discipline</h2>
+    <p class="sub-line reveal">Backend to design to support — every role is vetted, full-time, and one simple weekly rate.</p>
+    <div class="role-list reveal d1">
+      <div class="role-row"><span class="rn">Backend developers</span><div class="role-right"><span class="rsub">Node · Python · Go · Java · .NET · APIs</span><span class="rcount">450 team members</span></div></div>
+      <div class="role-row"><span class="rn">AI / ML engineers</span><div class="role-right"><span class="rsub">LLMs · computer vision · data pipelines · MLOps</span><span class="rcount">180 team members</span></div></div>
+      <div class="role-row"><span class="rn">Creative &amp; design</span><div class="role-right"><span class="rsub">Product · UI/UX · brand · motion · web design</span><span class="rcount">220 team members</span></div></div>
+      <div class="role-row"><span class="rn">Frontend developers</span><div class="role-right"><span class="rsub">React · Vue · TypeScript · design systems</span><span class="rcount">310 team members</span></div></div>
+      <div class="role-row"><span class="rn">Customer support</span><div class="role-right"><span class="rsub">Tier 1–3 support · CX · customer success</span><span class="rcount">540 team members</span></div></div>
+      <div class="role-row"><span class="rn">Data &amp; analytics</span><div class="role-right"><span class="rsub">Analysts · data engineers · BI · reporting</span><span class="rcount">130 team members</span></div></div>
+    </div>
+    <div class="role-cta reveal">
+      <div class="ttl">Ready to scale your team?</div>
+      <a class="btn btn-green btn-lg" href="#cta">Book a call <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how">
+  <div class="wrap">
+    <h2 class="reveal center">How it works</h2>
+    <p class="sub-line reveal">Four steps, about two weeks. You stay on the calls and pick the person — we handle everything else.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="bgn">1</span><h3>Share the brief</h3><p>One quick call to define the role, the stack, and the kind of person you want on the team. No lengthy paperwork.</p><span class="arrow">→</span></div>
+      <div class="step reveal d1"><span class="bgn">2</span><h3>We source &amp; screen</h3><p>We pull from 85,000+ pre-vetted candidates and technically screen a tight shortlist matched to your brief.</p><span class="arrow">→</span></div>
+      <div class="step reveal d2"><span class="bgn">3</span><h3>You interview</h3><p>Meet two or three finalists over video and pick the one that fits. No pile of résumés to dig through.</p><span class="arrow">→</span></div>
+      <div class="step reveal d3"><span class="bgn">4</span><h3>They start, managed</h3><p>Onboarded, equipped, and overseen by a local manager from day one. Your new hire is live in 7–14 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="sec">
+  <div class="wrap">
+    <p class="lead cmp-intro reveal" style="margin-top:0">Compare F5 Hiring Solutions to the other ways of hiring talent.</p>
+    <div class="ctable reveal d1">
+      <div class="crow chead">
+        <div></div>
+        <div class="col-h f5col">F5</div>
+        <div class="col-h"><span class="logoword up">Upwork</span></div>
+        <div class="col-h"><span class="logoword fv">Fiverr</span></div>
+        <div class="col-h">In-house</div>
+      </div>
+      <div class="crow"><div class="feat">Flat weekly cost</div><div class="f5col">$600</div><div class="other">$1k–2k</div><div class="other">Per project</div><div class="other">$2.5k–3.5k</div></div>
+      <div class="crow"><div class="feat">Full-time dedicated</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other yes">✓</div></div>
+      <div class="crow"><div class="feat">Pre-vetted talent</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other">DIY</div></div>
+      <div class="crow"><div class="feat">Technical screening</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other">You</div></div>
+      <div class="crow"><div class="feat">On-site management</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other no">✕</div></div>
+      <div class="crow"><div class="feat">Dedicated team lead</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other">Manager</div></div>
+      <div class="crow"><div class="feat">Attendance tracking</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other">HR</div></div>
+      <div class="crow"><div class="feat">Free replacement</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other no">✕</div></div>
+      <div class="crow"><div class="feat">Equipment provided</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other">You</div></div>
+      <div class="crow"><div class="feat">Workspace provided</div><div class="f5col yes">✓</div><div class="other no">✕</div><div class="other no">✕</div><div class="other">You</div></div>
+      <div class="crow"><div class="feat">Payroll handled</div><div class="f5col yes">✓</div><div class="other">Fees</div><div class="other">Fees</div><div class="other">You</div></div>
+      <div class="crow"><div class="feat">Fluent English</div><div class="f5col yes">✓</div><div class="other">Varies</div><div class="other">Varies</div><div class="other yes">✓</div></div>
+      <div class="crow"><div class="feat">Overlapping hours</div><div class="f5col yes">✓</div><div class="other">Varies</div><div class="other">Varies</div><div class="other yes">✓</div></div>
+      <div class="crow"><div class="feat">Time to hire</div><div class="f5col">7–14 days</div><div class="other">Days</div><div class="other">Days</div><div class="other">2–3 mo</div></div>
+      <div class="crow"><div class="feat">Long-term retention</div><div class="f5col">95%</div><div class="other no">Low</div><div class="other no">Low</div><div class="other">Varies</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="priced" id="pricing">
+  <div class="wrap">
+    <h2 class="reveal center" style="font-size:clamp(28px,3.4vw,44px);font-weight:600">One rate, everything included</h2>
+    <p class="sub-line reveal" style="margin-bottom:50px">No setup fees, no per-hire markups, no surprises.</p>
+    <div class="price-card reveal d1">
+      <div>
+        <div class="amt"><span class="big">$600</span><div class="per">per week, per hire · billed monthly</div></div>
+        <a class="btn btn-green btn-lg" href="#cta" style="margin-top:28px">Talk to us <span class="arr">→</span></a>
+      </div>
+      <div>
+        <div class="inc-lbl">What's included</div>
+        <div class="price-feats">
+          <div class="pf"><span class="ck">✓</span> Full-time dedicated hire</div>
+          <div class="pf"><span class="ck">✓</span> Sourcing &amp; technical vetting</div>
+          <div class="pf"><span class="ck">✓</span> On-site management</div>
+          <div class="pf"><span class="ck">✓</span> Payroll &amp; equipment</div>
+          <div class="pf"><span class="ck">✓</span> Workspace &amp; benefits</div>
+          <div class="pf"><span class="ck">✓</span> Free replacement guarantee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR (two-column) -->
+<section class="sec" id="calculator">
+  <div class="wrap">
+    <div class="calc-wrap">
+      <div class="ctext reveal">
+        <h2>Calculate your savings</h2>
+        <p>See exactly what you'd save against equivalent US hires — at one flat, fully-managed rate that already covers payroll, equipment, and management. Pick a role and drag the slider to size your team, and we'll show your weekly and annual savings instantly.</p>
+        <div class="calc-links">
+          <a href="#">ROI calculator <span>→</span></a>
+          <a href="#">Payroll calculator <span>→</span></a>
+        </div>
+      </div>
+      <div class="calc reveal d1">
+        <span class="blob g"></span>
+        <div class="cside">
+          <label for="role">Role</label>
+          <select id="role">
+            <option value="2880">Backend Engineer</option>
+            <option value="3460">AI / ML Engineer</option>
+            <option value="2690">Frontend Engineer</option>
+            <option value="2300">Product Designer</option>
+            <option value="2400">Data Analyst</option>
+            <option value="1150">Customer Support</option>
+          </select>
+          <div class="sliderrow"><label style="margin:0">Team size</label><b id="sizeOut">3 hires</b></div>
+          <input type="range" id="size" min="1" max="15" value="3" step="1">
+          <div class="rline">US team / week <b id="usWk">$8,640</b></div>
+          <div class="rline">F5 team / week <b id="f5Wk">$1,800</b></div>
+          <div class="save"><span class="lbl">You save per year</span><b id="saveYr">$355,680</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <h2 class="reveal center" style="margin-bottom:46px">Questions you're probably asking</h2>
+    <div class="faq">
+      <div class="fitem reveal"><div class="fq">How do they communicate? Will there be a language barrier? <span class="ico">+</span></div><div class="fa"><div class="inner">Every hire is fluent in English and works overlapping hours with your team. Their on-site manager joins as needed, so communication never stalls on a time zone.</div></div></div>
+      <div class="fitem reveal"><div class="fq">Are these freelancers or real employees? <span class="ico">+</span></div><div class="fa"><div class="inner">Real, full-time employees on our payroll, working from one of our two offices. That's why they don't ghost — they have a manager, a desk, and a career with us.</div></div></div>
+      <div class="fitem reveal"><div class="fq">What if the hire isn't a good fit? <span class="ico">+</span></div><div class="fa"><div class="inner">We replace them at no extra cost. Vetting is on us, and so is making it right if the match doesn't work out.</div></div></div>
+      <div class="fitem reveal"><div class="fq">How fast can someone start? <span class="ico">+</span></div><div class="fa"><div class="inner">Typically 7–14 days from your initial brief — because we source from a pre-vetted database of 85,000+ candidates, not from scratch.</div></div></div>
+      <div class="fitem reveal"><div class="fq">Who actually manages the person day to day? <span class="ico">+</span></div><div class="fa"><div class="inner">A dedicated F5 team lead at their office handles attendance, performance, and escalations. You direct the work; we handle the management overhead.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-FOOTER -->
+<section style="padding:56px 0 140px">
+  <div class="wrap">
+    <div class="cta-band reveal" id="cta">
+      <span class="blob g"></span>
+      <div class="ic">🚀</div>
+      <h2>Build the team you need.<br>Without the overhead you don't.</h2>
+      <p>We'll map your roles and a timeline in a free 20-minute consultation.</p>
+      <div class="stack">
+        <a class="btn btn-green btn-lg float-btn" href="#">Book a consultation <span class="arr">→</span></a>
+        <a class="link" href="#pricing">View pricing &amp; what's included</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="blob g"></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="flogo" src="assets/f5-logo.svg" alt="F5 Hiring Solutions">
+        <p class="ftag">We source. We manage. You scale. Full-time, managed tech teams from the Philippines and India.</p>
+      </div>
+      <div class="fcol"><h4>Company</h4><a href="#team">About</a><a href="#team">Our team</a><a href="#how">How it works</a><a href="#">Careers</a></div>
+      <div class="fcol"><h4>Hire by role</h4><a href="#roles">Backend</a><a href="#roles">AI / ML</a><a href="#roles">Design</a><a href="#roles">Support</a></div>
+      <div class="fcol"><h4>By industry</h4><a href="#">SaaS</a><a href="#">Healthcare</a><a href="#">Finance</a><a href="#">E-commerce</a></div>
+      <div class="fcol"><h4>Resources</h4><a href="#calculator">Savings calculator</a><a href="#faq">FAQ</a><a href="#">Blog</a><a href="#cta">Contact</a></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 F5 Hiring Solutions. All rights reserved.</span>
+      <div class="socials"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="Email">✉</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target;cio.unobserve(el);
+  const to=+el.dataset.to,t0=performance.now();
+  const tick=n=>{let p=Math.min((n-t0)/1400,1);p=1-Math.pow(1-p,3);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+const track=document.getElementById('ptrack');track.innerHTML+=track.innerHTML;
+
+document.querySelectorAll('.fq').forEach(q=>q.addEventListener('click',()=>{
+  const it=q.parentElement,a=q.nextElementSibling,open=it.classList.contains('open');
+  document.querySelectorAll('.fitem').forEach(x=>{x.classList.remove('open');x.querySelector('.fa').style.maxHeight=null});
+  if(!open){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+}));
+
+const F5=600,role=document.getElementById('role'),size=document.getElementById('size');
+const usWk=document.getElementById('usWk'),f5Wk=document.getElementById('f5Wk'),saveYr=document.getElementById('saveYr'),sizeOut=document.getElementById('sizeOut');
+const money=n=>'$'+Math.round(n).toLocaleString();
+function calc(){const r=+role.value,n=+size.value,us=r*n,f5=F5*n;sizeOut.textContent=n+(n===1?' hire':' hires');usWk.textContent=money(us);f5Wk.textContent=money(f5);saveYr.textContent=money((us-f5)*52)}
+role.onchange=calc;size.oninput=calc;calc();
+
+const blobs=[...document.querySelectorAll('.blob[data-px]')];
+addEventListener('scroll',()=>{const y=scrollY;blobs.forEach(b=>b.style.transform=`translateY(${y*+b.dataset.px}px)`)},{passive:true});
+</script>
+</body>
+</html>
