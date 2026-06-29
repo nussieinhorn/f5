@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About F5 Hiring Solutions — The team behind your team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* about-page specifics — reuses the shared design system */
+.ahero{padding:160px 0 64px;text-align:center;position:relative}
+.ahero .blob{top:-110px;left:50%;transform:translateX(-50%);width:540px;height:540px;z-index:0;animation:heroFloat 13s ease-in-out infinite alternate}
+.ahero .inner{position:relative;z-index:1}
+.ahero h1{font-size:clamp(36px,4.6vw,60px);font-weight:600;max-width:840px;margin:20px auto 0}
+.ahero h1 .hl{color:var(--green)}
+.ahero p.sub{font-size:19px;color:var(--muted);max-width:600px;margin:22px auto 0;line-height:1.55}
+.ahero .hero-logos{justify-content:center;margin-top:38px}
+
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.story .stext .lead{margin-top:0}
+.story .stext p{font-size:17px;color:var(--muted);margin-top:16px;line-height:1.7}
+.story .simg{position:relative;border-radius:24px;overflow:hidden;min-height:400px;box-shadow:var(--shadow-lg)}
+.story .simg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mission{margin-top:62px;background:var(--green-soft2);border:1px solid #d9eede;border-radius:24px;padding:54px 48px;text-align:center}
+.mission .kk{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.mission p{font-family:'Space Grotesk';font-weight:600;font-size:clamp(22px,2.7vw,34px);letter-spacing:-.02em;max-width:780px;margin:0 auto;line-height:1.28}
+.mission p b{color:var(--green)}
+
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.member{}
+.member .ava{width:100%;aspect-ratio:1;border-radius:20px;object-fit:cover;margin-bottom:14px}
+.member h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.member .role{font-size:13px;color:var(--green);font-weight:600;margin-top:3px}
+.member .bio{font-size:13.5px;color:var(--muted);margin-top:9px;line-height:1.55}
+.us-note{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#2a512f;background:var(--green-soft);padding:7px 14px;border-radius:99px;margin-top:18px}
+
+.hq{display:grid;grid-template-columns:1fr 1.04fr;gap:30px;align-items:stretch;margin-top:8px}
+.hq-text .lead{margin-top:0;margin-bottom:22px}
+.hq-cards{display:flex;flex-direction:column;gap:16px}
+.hq-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.hq-card .ttl{font-family:'Space Grotesk';font-weight:700;font-size:18px;display:flex;align-items:center;gap:9px}
+.hq-card .sub{font-size:14px;color:var(--muted);margin-top:4px}
+.hq-card .n{font-family:'Space Grotesk';font-weight:700;font-size:26px;color:var(--green);margin-top:10px}
+.hq-card .n small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+
+@media(max-width:900px){.story{grid-template-columns:1fr;gap:34px}.hq{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ahero{padding:120px 0 56px}.ahero h1{font-size:34px}.mission{padding:36px 26px}.team-grid{gap:16px}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><img src="assets/f5-logo.svg" alt="F5 Hiring Solutions"></a>
+    <nav class="nav-links">
+      <a href="index.html#roles">Roles</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="about.html" style="color:var(--green)">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="login" href="#">Log in</a>
+      <a class="btn btn-green btn-sm" href="index.html#cta">Book a call</a>
+      <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#roles">Roles</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="#">Log in</a>
+    <a class="btn btn-green" href="index.html#cta">Book a call</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="ahero">
+  <span class="blob g"></span>
+  <div class="wrap inner reveal in">
+    <span class="eyebrow"><span class="dot"></span> About F5 Hiring Solutions</span>
+    <h1>The team behind <span class="hl">your team.</span></h1>
+    <p class="sub">We're a US-led company that builds and manages full-time tech teams from our own offices in the Philippines and India — so you get real employees and a real partner, not a marketplace.</p>
+    <div class="hero-logos">
+      <img src="assets/inc5000.webp" alt="Inc. 5000">
+      <img src="assets/tiara.webp" alt="TIARA Talent Solutions Awards — Winner">
+    </div>
+  </div>
+</section>
+
+<!-- STORY + MISSION -->
+<section class="sec" style="padding-top:48px">
+  <div class="wrap">
+    <div class="story">
+      <div class="stext reveal">
+        <div class="kicker">Our story</div>
+        <h2 style="font-size:clamp(28px,3.2vw,40px);font-weight:600">Built to fix offshore hiring.</h2>
+        <p>F5 started with a simple frustration: hiring offshore meant gambling on freelancers who ghosted, couldn't communicate, or needed endless vetting. Great talent was out there — the management around it was missing.</p>
+        <p>So we built the management ourselves. We opened real headquarters in Manila and Bengaluru, hired full-time employees onto our own payroll, and put dedicated local managers in charge of attendance, performance, and quality. You get the talent; we own the overhead.</p>
+        <p>Today that model runs across hundreds of US companies — with the same promise on day one as on day five hundred.</p>
+      </div>
+      <div class="simg reveal d1">
+        <img src="assets/team.webp" alt="The F5 team at work in our office">
+      </div>
+    </div>
+
+    <div class="mission reveal">
+      <div class="kk">Our mission</div>
+      <p>To make world-class talent <b>accountable, managed, and reliable</b> — so growing a team never means gambling on who shows up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="sec tight">
+  <div class="wrap">
+    <div class="center" style="max-width:680px;margin:0 auto 8px">
+      <div class="kicker" style="text-align:center">What we stand for</div>
+      <h2 style="font-size:clamp(28px,3.2vw,42px);font-weight:600">Four principles we don't bend on.</h2>
+    </div>
+    <div class="ben-grid" style="margin-top:34px">
+      <div class="ben reveal"><div class="ic">🤝</div><h3>Real <span>accountability</span></h3><p>A named US team and a local manager stand behind every hire. There's always someone responsible — never a black box.</p></div>
+      <div class="ben reveal d1"><div class="ic">💼</div><h3>Real <span>employment</span></h3><p>Full-time employees with careers at F5, not gig workers. That's why they stay, and why they show up.</p></div>
+      <div class="ben reveal d2"><div class="ic">💬</div><h3>Clear <span>communication</span></h3><p>Fluent English, overlapping hours, and a manager in the loop. No 12-hour lag, no lost-in-translation.</p></div>
+      <div class="ben reveal d3"><div class="ic">🎯</div><h3>Quality over <span>volume</span></h3><p>We send a vetted shortlist, not a pile of résumés. Fewer, better candidates — and a free replacement if it's not a fit.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="sec tight">
+  <div class="wrap">
+    <div class="center" style="max-width:700px;margin:0 auto">
+      <div class="kicker" style="text-align:center">Leadership</div>
+      <h2 style="font-size:clamp(28px,3.2vw,42px);font-weight:600">The people you'll actually talk to.</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Your point of contact is a US-based team that owns the relationship end to end — and answers for the work.</p>
+    </div>
+    <div class="team-grid">
+      <div class="member reveal">
+        <img class="ava" src="https://randomuser.me/api/portraits/men/41.jpg" alt="">
+        <h3>Daniel Cohen</h3><div class="role">Founder &amp; CEO</div>
+        <p class="bio">Founded F5 after a decade scaling distributed engineering teams. Owns the vision and the standard.</p>
+      </div>
+      <div class="member reveal d1">
+        <img class="ava" src="https://randomuser.me/api/portraits/women/63.jpg" alt="">
+        <h3>Sarah Lewis</h3><div class="role">Head of Client Success</div>
+        <p class="bio">Your main point of contact. Maps your roles, sets timelines, and stays on the relationship long-term.</p>
+      </div>
+      <div class="member reveal d2">
+        <img class="ava" src="https://randomuser.me/api/portraits/men/52.jpg" alt="">
+        <h3>Michael Tan</h3><div class="role">VP of Operations</div>
+        <p class="bio">Runs both HQs and the local management layer that keeps every hire accountable and on track.</p>
+      </div>
+      <div class="member reveal d3">
+        <img class="ava" src="https://randomuser.me/api/portraits/women/29.jpg" alt="">
+        <h3>Rachel Adams</h3><div class="role">Head of Talent</div>
+        <p class="bio">Leads sourcing and technical vetting across 85,000+ candidates, so you only ever meet finalists.</p>
+      </div>
+    </div>
+    <div class="center"><span class="us-note">🇺🇸 US-based leadership · one team, fully accountable</span></div>
+  </div>
+</section>
+
+<!-- TWO HQs -->
+<section class="sec tight">
+  <div class="wrap">
+    <div class="center" style="max-width:680px;margin:0 auto 36px">
+      <div class="kicker" style="text-align:center">Inside our two HQs</div>
+      <h2 style="font-size:clamp(28px,3.2vw,42px);font-weight:600">Two real offices. One managed standard.</h2>
+    </div>
+    <div class="hq">
+      <div class="hq-text reveal">
+        <p class="lead">Our hires don't work alone from home — they work from a real F5 floor, alongside their team and their manager. Desks, badges, equipment, and on-site leadership are all part of the deal.</p>
+        <div class="hq-cards">
+          <div class="hq-card"><div class="ttl">🇵🇭 Manila HQ</div><div class="sub">Support, design &amp; engineering pods.</div><div class="n">1,200+<small>staff on-site</small></div></div>
+          <div class="hq-card"><div class="ttl">🇮🇳 Bengaluru HQ</div><div class="sub">Senior AI, backend &amp; data teams.</div><div class="n">800+<small>staff on-site</small></div></div>
+        </div>
+      </div>
+      <div class="team-photo reveal d1">
+        <img src="assets/team.webp" alt="F5 team on the office floor">
+        <span class="star">★ Real F5 team</span>
+        <div class="sticker">
+          <span class="ck">✓</span>
+          <div><div class="st-t">Real team. Real people.</div><div class="st-s">Full-time employees in our own offices — managed on-site.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS / RECOGNITION -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span class="count" data-to="2000">0</span><span class="u">+</span></div><div class="lbl">Employees across two HQs</div></div>
+      <div class="stat reveal d1"><div class="num"><span class="count" data-to="250">0</span><span class="u">+</span></div><div class="lbl">US companies served</div></div>
+      <div class="stat reveal d2"><div class="num"><span class="count" data-to="95">0</span><span class="u">%</span></div><div class="lbl">12-month retention</div></div>
+      <div class="stat reveal d3"><div class="num"><span class="count" data-to="2018">0</span></div><div class="lbl">Building teams since</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:64px 0 120px">
+  <div class="wrap">
+    <div class="cta-band reveal" id="cta">
+      <span class="blob g"></span>
+      <div class="ic">🤝</div>
+      <h2>Let's build your team — together.</h2>
+      <p>Talk to the US team that will own your account from day one.</p>
+      <div class="stack">
+        <a class="btn btn-green btn-lg float-btn" href="index.html#cta">Book a consultation <span class="arr">→</span></a>
+        <a class="link" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="blob g"></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="flogo" src="assets/f5-logo.svg" alt="F5 Hiring Solutions">
+        <p class="ftag">We source. We manage. You scale. Full-time, managed tech teams from the Philippines and India.</p>
+      </div>
+      <div class="fcol"><h4>Company</h4><a href="about.html">About</a><a href="about.html">Our team</a><a href="index.html#how">How it works</a><a href="#">Careers</a></div>
+      <div class="fcol"><h4>Hire by role</h4><a href="index.html#roles">Backend</a><a href="index.html#roles">AI / ML</a><a href="index.html#roles">Design</a><a href="index.html#roles">Support</a></div>
+      <div class="fcol"><h4>By industry</h4><a href="#">SaaS</a><a href="#">Healthcare</a><a href="#">Finance</a><a href="#">E-commerce</a></div>
+      <div class="fcol"><h4>Resources</h4><a href="index.html#calculator">Savings calculator</a><a href="index.html#faq">FAQ</a><a href="#">Blog</a><a href="index.html#cta">Contact</a></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 F5 Hiring Solutions. All rights reserved.</span>
+      <div class="socials"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="Email">✉</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));
+const burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{const o=mm.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target;cio.unobserve(el);
+  const to=+el.dataset.to,t0=performance.now();
+  const tick=n=>{let p=Math.min((n-t0)/1400,1);p=1-Math.pow(1-p,3);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
